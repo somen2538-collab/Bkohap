@@ -1,0 +1,50 @@
+[
+  {
+    "label": "GAMING",
+    "title": "Give them room to play.",
+    "text": "Find digital gift cards for the games they love.",
+    "visualLabel": "PICK YOUR NEXT",
+    "visual": "GAME",
+    "symbol": "✦"
+  },
+  {
+    "label": "MUSIC",
+    "title": "Good things to listen to.",
+    "text": "A little extra for playlists, podcasts, and daily soundtracks.",
+    "visualLabel": "SET THE MOOD",
+    "visual": "PLAY",
+    "symbol": "♫"
+  },
+  {
+    "label": "MOVIE NIGHT",
+    "title": "Make tonight a little better.",
+    "text": "Browse streaming cards for a cozy night in.",
+    "visualLabel": "PRESS PLAY",
+    "visual": "TONIGHT",
+    "symbol": "▶"
+  },
+  {
+    "label": "SHOPPING",
+    "title": "Something for their wishlist.",
+    "text": "Choose a card for the little things they’ve been eyeing.",
+    "visualLabel": "A GOOD FIND",
+    "visual": "FOUND",
+    "symbol": "✳"
+  },
+  {
+    "label": "TRAVEL",
+    "title": "A gift with somewhere to go.",
+    "text": "Explore travel cards for the next getaway or experience.",
+    "visualLabel": "NEXT STOP",
+    "visual": "ADVENTURE",
+    "symbol": "↗"
+  },
+  {
+    "label": "A LITTLE OF EVERYTHING",
+    "title": "Find the right kind of gift.",
+    "text": "From gaming and music to food and travel, browse all the picks.",
+    "visualLabel": "CHIEF PI",
+    "visual": "GOOD PICKS",
+    "symbol": "✦"
+  }
+]

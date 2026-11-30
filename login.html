@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Enter your Chief Pi access key." />
+  <title>Enter access key — Chief Pi</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner profile-header">
+      <a class="brand" href="/login.html" aria-label="Chief Pi access">
+        <img class="brand-mark" src="assets/logo.svg" alt="" width="40" height="40" />
+        <span class="brand-text"><strong>Chief Pi</strong><small>Digital goods</small></span>
+      </a>
+    </div>
+  </header>
+  <main class="profile-main">
+    <section class="auth-card key-card" aria-labelledby="keyTitle">
+      <span class="section-kicker">CHIEF PI · PRIVATE ACCESS</span>
+      <h1 id="keyTitle">Enter your key.</h1>
+      <p class="auth-intro">Enter the 18-character access key you received to continue.</p>
+      <form class="auth-form" id="keyForm">
+        <label for="accessKey">Access key</label>
+        <input id="accessKey" name="key" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="UHJE-I76G-8UWY-IJ8U-92" maxlength="22" pattern="[A-Za-z0-9]{4}(-[A-Za-z0-9]{4}){3}-[A-Za-z0-9]{2}" required aria-describedby="keyHint" />
+        <small id="keyHint" class="auth-hint">Format: 4-4-4-4-2 letters and numbers.</small>
+        <button class="btn btn-primary auth-submit" type="submit" id="verifyKey">Verify</button>
+      </form>
+      <a class="btn btn-ghost auth-submit get-key-button" id="getKey" href="https://t.me/ChiefPiSupport" target="_blank" rel="noopener noreferrer">Get Key</a>
+      <p class="auth-status" id="keyStatus" role="status" aria-live="polite" hidden></p>
+    </section>
+  </main>
+  <script src="keygate-config.js"></script>
+  <script src="keygate.js"></script>
+</body>
+</html>
