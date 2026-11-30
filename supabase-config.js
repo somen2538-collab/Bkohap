@@ -3,6 +3,6 @@
  * service_role key in this file.
  */
 window.CHIEF_PI_SUPABASE = {
-  url: "https://srrosaaemvrsqdycuagn.supabase.co",
-  anonKey: "sb_publishable_qRxUbK7J6KO-CmpnxeW4IQ_UUMvbKk6",
+  url: "https://dkazrlsfpnjpoqlagoli.supabase.co",
+  anonKey: "sb_publishable_JJcKC09fQRwv7xoBsJ2UZg_EgZMCeyb",
 };
