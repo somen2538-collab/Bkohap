@@ -19,7 +19,7 @@ async function sha256(value) {
 
 document.querySelector('#getKey').href = window.CHIEF_PI_GET_KEY_URL || 'https://t.me/ChiefPiSupport';
 
-if (keyHashes.includes(localStorage.getItem('chiefPiAccess'))) window.location.replace('/');
+if (keyHashes.includes(localStorage.getItem('chiefPiAccess'))) window.location.replace('index.html');
 
 keyForm.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -46,7 +46,7 @@ keyForm.addEventListener('submit', async (event) => {
       return;
     }
     localStorage.setItem('chiefPiAccess', submittedHash);
-    window.location.replace('/');
+    window.location.replace('index.html');
   } catch {
     reportKey('Key checking needs a secure HTTPS connection. Open the website address and try again.');
   } finally {

@@ -47,13 +47,17 @@ Open <http://localhost:8765>. The browser key check requires HTTPS for the Web C
 2. Open **Settings → Pages**.
 3. Under **Build and deployment**, choose **Deploy from a branch**.
 4. Select `main` and `/ (root)`, then save.
-5. Set the custom domain to `pirated2m.dpdns.org` if you want to use the existing domain.
+5. Optionally add a custom domain. Drop a `CNAME` file containing the domain
+   in the repository root, then point its DNS at GitHub Pages.
+
+All internal links are relative, so the site works both at a domain root and
+under a project subpath such as `https://user.github.io/repo/`.
 
 ## Customize
 
 ### Supabase setup
 
-The site is already pointed at the project in `supabase-config.js`. Finish the backend once:
+The site is already pointed at a live project in `supabase-config.js`, and the schema below is already applied there. To use a different project, edit `supabase-config.js` and run this once:
 
 1. Open the project’s **SQL Editor** and run [`supabase/schema.sql`](supabase/schema.sql). This creates `products`, `banners`, `admins`, RLS policies and update triggers.
 2. Go to **Authentication → Users → Add user**, create the admin email/password, and enable **Auto Confirm User**.
@@ -140,7 +144,7 @@ window.CHIEF_PI_ACCESS_KEY_HASHES = [
 
 The plain keys are not stored in the repository.
 
-This is a static, client-side gate. The hashes and page code are public, and visitors can bypass the check with browser tools; it cannot securely protect private content without a server. The key list is empty until you add hashes. The profile page remains in place and its Exit button clears this browser's access state.
+This is a static, client-side gate. The hashes and page code are public, and visitors can bypass the check with browser tools; it cannot securely protect private content without a server. At least one hash must be listed, otherwise every visitor is redirected to `login.html` and told that key access is not set up. The profile page remains in place and its Exit button clears this browser's access state.
 
 ### Colors
 
