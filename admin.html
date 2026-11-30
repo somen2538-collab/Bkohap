@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Chief Pi Admin — Catalog &amp; Banners</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <style>
+    :root{
+      --bg:#0b0b0d;--panel:#121214;--panel-2:#17171a;--text:#f5f4f7;--muted:#a3a1ab;
+      --line:#2c2b31;--line-soft:#232227;--accent:#c7a1ff;--accent-strong:#a86ef5;
+      --good:#8ee6a8;--warn:#f7cf7a;--bad:#ff8f8f;--radius:14px;
+      --shadow:0 24px 70px #0009;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%}
+    body{
+      background:radial-gradient(1100px 520px at 12% -8%,#2a173f 0%,transparent 55%),
+                 radial-gradient(900px 460px at 100% 0%,#161a2c 0%,transparent 50%),var(--bg);
+      color:var(--text);font:14px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+      -webkit-font-smoothing:antialiased;
+    }
+    button,input,select,textarea{font:inherit;color:inherit}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .shell{max-width:1180px;margin:0 auto;padding:26px 22px 80px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:42px;height:42px;border-radius:12px;background:#17131f;border:1px solid #3a2d4d}
+    .brand h1{margin:0;font:800 19px/1.1 "Manrope",inherit;letter-spacing:-.03em}
+    .brand p{margin:3px 0 0;color:var(--muted);font-size:11px}
+    .top-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+    .pill{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#151518;color:var(--muted);font-size:11px;font-weight:700}
+    .pill i{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px #8ee6a822}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:38px;padding:0 15px;border-radius:10px;border:1px solid var(--line);background:#18181c;color:var(--text);font-size:12px;font-weight:700;cursor:pointer;transition:.15s}
+    .btn:hover{background:#202025;border-color:#44414c}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#1b1027}
+    .btn.primary:hover{background:#d3b6ff;border-color:#d3b6ff}
+    .btn.ghost{background:transparent}
+    .btn.danger{color:var(--bad);border-color:#4a2a2e}
+    .btn.danger:hover{background:#2a171a}
+    .btn.sm{min-height:31px;padding:0 10px;font-size:11px;border-radius:8px}
+    .hero-note{display:flex;align-items:flex-start;gap:12px;padding:15px 17px;border:1px solid #3a2d4d;background:linear-gradient(120deg,#1b1426,#141418);border-radius:var(--radius);margin-bottom:22px;color:#d7cbe8;font-size:12px;line-height:1.6}
+    .hero-note strong{color:#fff}
+    .hero-note .dot{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:#2a1c3d;border:1px solid #493567;color:var(--accent)}
+    .cloudbar{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:-8px 0 18px;padding:11px 14px;border:1px solid var(--line-soft);background:#101012;border-radius:12px;font-size:11px;color:var(--muted)}
+    .cloud-left{display:flex;align-items:center;gap:9px;min-width:0;line-height:1.45}
+    .cloud-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;background:#6b6875}
+    .cloud-dot.on{background:var(--good);box-shadow:0 0 0 4px #8ee6a822}
+    .cloud-right{display:flex;gap:6px;flex-wrap:wrap}
+    .login-body{grid-template-columns:1fr}
+    .login-note{grid-column:1/-1;margin:0;color:var(--muted);font-size:11px;line-height:1.55}
+    .login-error{grid-column:1/-1;margin:0;padding:8px 10px;border:1px solid #4c282c;background:#251416;color:#ffc0c0;border-radius:8px;font-size:11px}
+    .tabs{display:flex;gap:6px;padding:5px;background:#101012;border:1px solid var(--line-soft);border-radius:12px;width:max-content;max-width:100%;margin-bottom:18px}
+    .tab{appearance:none;border:0;background:transparent;color:var(--muted);padding:8px 15px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer}
+    .tab.active{background:#24212b;color:#fff;box-shadow:0 1px 0 #ffffff12 inset}
+    .tab .count{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:99px;background:#ffffff14;font-size:10px;color:#cfc9da}
+    .panel{background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;overflow:hidden}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 16px;border-bottom:1px solid var(--line-soft);background:#141416}
+    .panel-head h2{margin:0;font:800 14px/1.2 "Manrope",inherit;letter-spacing:-.02em}
+    .panel-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+    .panel-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .search{height:33px;width:210px;max-width:100%;padding:0 11px;border-radius:8px;border:1px solid var(--line);background:#0e0e10;color:var(--text);outline:none;font-size:12px}
+    .search:focus{border-color:var(--accent-strong);box-shadow:0 0 0 3px #a86ef52e}
+    .list{padding:8px}
+    .row{display:flex;align-items:center;gap:12px;padding:10px;border-radius:11px;border:1px solid transparent}
+    .row + .row{border-top:1px solid var(--line-soft);border-radius:0}
+    .row:hover{background:#161619}
+    .thumb{flex:0 0 auto;width:52px;height:40px;border-radius:8px;display:grid;place-items:center;color:#fff;font:800 10px/1 "Manrope",inherit;letter-spacing:.04em;text-shadow:0 1px 6px #0007;border:1px solid #ffffff1f;overflow:hidden;text-align:center;padding:4px}
+    .row-main{flex:1;min-width:0}
+    .row-title{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+    .row-title strong{font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+    .row-sub{margin-top:3px;color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .tag{display:inline-block;padding:2px 7px;border-radius:99px;border:1px solid #33313a;background:#1b1a1f;color:#bdb8c7;font-size:9px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+    .tag.good{color:#bdf3cb;border-color:#274b33;background:#13241a}
+    .tag.warn{color:#f7ddaa;border-color:#4d3d1f;background:#241d10}
+    .tag.bad{color:#ffc0c0;border-color:#4c282c;background:#251416}
+    .row-price{flex:0 0 auto;text-align:right;font:800 13px/1.2 "Manrope",inherit;min-width:74px}
+    .row-price small{display:block;color:var(--muted);font:500 9px/1.2 inherit;text-decoration:line-through;margin-top:2px}
+    .row-actions{display:flex;gap:5px;flex:0 0 auto}
+    .icon-btn{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;background:#18181c;color:var(--muted);cursor:pointer;font-size:13px;line-height:1}
+    .icon-btn:hover{background:#24242a;color:#fff;border-color:#4a4752}
+    .icon-btn.danger:hover{background:#2a171a;color:var(--bad);border-color:#4a2a2e}
+    .banner-row{display:flex;align-items:center;gap:13px;padding:12px 10px;border-bottom:1px solid var(--line-soft)}
+    .banner-row:last-child{border-bottom:0}
+    .banner-swatch{flex:0 0 auto;width:104px;height:56px;border-radius:9px;border:1px solid #ffffff1c;padding:7px 9px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(110deg,#e8e0ff,#f1edff);color:#24212c;overflow:hidden}
+    .banner-swatch small{font-size:7px;font-weight:800;letter-spacing:.1em;opacity:.7}
+    .banner-swatch strong{font-size:10px;line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .banner-swatch em{font-size:8px;font-style:normal;opacity:.7;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .empty{padding:48px 18px;text-align:center;color:var(--muted);font-size:12px}
+    .empty strong{display:block;color:#ddd9e4;font-size:14px;margin-bottom:4px}
+    .foot-note{padding:12px 16px;border-top:1px solid var(--line-soft);color:#8f8b9a;font-size:10.5px;background:#101012}
+    .modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:18px}
+    .modal[hidden]{display:none}
+    .backdrop{position:absolute;inset:0;background:#050507cc;backdrop-filter:blur(5px)}
+    .sheet{position:relative;width:min(620px,100%);max-height:92vh;overflow:auto;background:#131315;border:1px solid #34313b;border-radius:18px;box-shadow:var(--shadow);animation:pop .16s ease-out}
+    @keyframes pop{from{transform:translateY(8px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+    .sheet-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 18px;border-bottom:1px solid var(--line-soft);background:#131315f2;backdrop-filter:blur(8px)}
+    .sheet-head h2{margin:0;font:800 15px "Manrope",inherit;letter-spacing:-.02em}
+    .sheet-body{padding:17px 18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#b9b4c4}
+    .field input,.field select,.field textarea{width:100%;padding:9px 11px;border-radius:9px;border:1px solid #34313b;background:#0e0e10;color:var(--text);outline:none;font-size:12.5px}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent-strong);box-shadow:0 0 0 3px #a86ef52e}
+    .field textarea{min-height:82px;resize:vertical}
+    .field .hint{color:#7f7b88;font-size:10px;line-height:1.45}
+    .colors{display:flex;align-items:center;gap:8px}
+    .colors input[type=color]{width:36px;height:34px;padding:2px;border-radius:8px;background:#0e0e10;cursor:pointer}
+    .colors span{color:#7f7b88;font-size:10.5px}
+    .check{display:flex;align-items:center;gap:8px;padding-top:23px;color:#cfcad8;font-size:12px}
+    .check input{width:16px;height:16px;accent-color:var(--accent)}
+    .sheet-foot{position:sticky;bottom:0;display:flex;justify-content:flex-end;gap:8px;padding:13px 18px;border-top:1px solid var(--line-soft);background:#131315f2;backdrop-filter:blur(8px)}
+    .toast{position:fixed;left:50%;bottom:26px;z-index:100;transform:translate(-50%,14px);opacity:0;background:#f5f4f7;color:#141416;font-size:12px;font-weight:800;padding:10px 16px;border-radius:999px;box-shadow:0 16px 40px #0008;transition:.2s;pointer-events:none;max-width:90vw;text-align:center}
+    .toast.show{opacity:1;transform:translate(-50%,0)}
+    .toast.bad{background:#ffb4b4}
+    @media(max-width:720px){
+      .shell{padding:18px 14px 70px}
+      .topbar{margin-bottom:18px}
+      .top-actions .pill{display:none}
+      .panel-head{align-items:flex-start}
+      .panel-tools{width:100%}
+      .search{flex:1;width:auto}
+      .row{flex-wrap:wrap;gap:9px}
+      .row-main{flex:1 1 calc(100% - 65px)}
+      .row-price{min-width:0;text-align:left;margin-left:61px}
+      .row-actions{margin-left:auto}
+      .banner-swatch{width:78px;height:50px}
+      .sheet-body{grid-template-columns:1fr}
+      .check{padding-top:0}
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="assets/logo.svg" alt="" width="42" height="42" />
+        <div>
+          <h1>Chief Pi Admin</h1>
+          <p>Catalog &amp; banner manager · saved in this browser</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill"><i></i> No backend · local only</span>
+        <a class="btn ghost" href="./" target="_blank" rel="noopener">View store ↗</a>
+      </div>
+    </header>
+
+    <div class="cloudbar" id="cloudBar">
+      <div class="cloud-left">
+        <span class="cloud-dot" id="cloudDot"></span>
+        <span id="cloudStatus">Checking cloud connection…</span>
+      </div>
+      <div class="cloud-right">
+        <button class="btn sm" type="button" data-act="cloud-signin" id="cloudSignIn" hidden>Sign in to cloud</button>
+        <button class="btn sm" type="button" data-act="cloud-push" id="cloudPush" hidden>Push local catalog</button>
+        <button class="btn sm ghost" type="button" data-act="cloud-signout" id="cloudSignOut" hidden>Sign out</button>
+      </div>
+    </div>
+
+    <div class="hero-note">
+      <span class="dot">✎</span>
+      <div>
+        <strong>Edit here, then publish.</strong> Changes are stored in this browser only.
+        Use <b>Export products.json</b> / <b>Export banners.json</b>, put the files in the
+        <code>chief-pi-gift-cards</code> folder, and push to update the live store.
+        When cloud is connected, edits save to Supabase immediately instead.
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Admin sections">
+      <button class="tab active" type="button" role="tab" data-tab="catalog" aria-selected="true">
+        Catalog <span class="count" id="productCount">0</span>
+      </button>
+      <button class="tab" type="button" role="tab" data-tab="banners" aria-selected="false">
+        Slider banners <span class="count" id="bannerCount">0</span>
+      </button>
+    </div>
+
+    <section class="panel" id="catalogPanel">
+      <div class="panel-head">
+        <div>
+          <h2>Gift card items</h2>
+          <p>These are the cards shown on the storefront.</p>
+        </div>
+        <div class="panel-tools">
+          <input class="search" id="catalogSearch" type="search" placeholder="Search items…" aria-label="Search items" />
+          <button class="btn sm" type="button" data-act="import" data-type="products">Import</button>
+          <button class="btn sm" type="button" data-act="export" data-type="products">Export products.json</button>
+          <button class="btn sm primary" type="button" data-act="add-product">+ Add item</button>
+        </div>
+      </div>
+      <div class="list" id="catalogList"></div>
+      <div class="foot-note">
+        Export replaces <code>products.json</code> in the repo. The store reads it on load.
+        <button class="btn sm ghost" type="button" data-act="reload" data-type="products" style="margin-left:6px">Reload published file</button>
+      </div>
+    </section>
+
+    <section class="panel" id="bannersPanel" hidden>
+      <div class="panel-head">
+        <div>
+          <h2>Homepage slider ads</h2>
+          <p>Six banners rotate automatically on the storefront.</p>
+        </div>
+        <div class="panel-tools">
+          <button class="btn sm" type="button" data-act="import" data-type="banners">Import</button>
+          <button class="btn sm" type="button" data-act="export" data-type="banners">Export banners.json</button>
+          <button class="btn sm primary" type="button" data-act="add-banner">+ Add banner</button>
+        </div>
+      </div>
+      <div class="list" id="bannerList"></div>
+      <div class="foot-note">
+        Export replaces <code>banners.json</code> in the repo. Keep at least one banner.
+        <button class="btn sm ghost" type="button" data-act="reload" data-type="banners" style="margin-left:6px">Reload published file</button>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal" id="editor" hidden>
+    <div class="backdrop" data-act="close"></div>
+    <form class="sheet" id="editorForm" novalidate>
+      <div class="sheet-head">
+        <h2 id="editorTitle">Add item</h2>
+        <button class="icon-btn" type="button" data-act="close" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-body" id="productFields">
+        <div class="field full">
+          <label for="p-title">Title *</label>
+          <input id="p-title" name="title" required placeholder="Steam Wallet $50" />
+        </div>
+        <div class="field">
+          <label for="p-brand">Brand</label>
+          <input id="p-brand" name="brand" placeholder="Steam" />
+        </div>
+        <div class="field">
+          <label for="p-mark">Art text</label>
+          <input id="p-mark" name="mark" placeholder="STEAM" />
+          <span class="hint">Short word shown on the card art.</span>
+        </div>
+        <div class="field">
+          <label for="p-category">Category</label>
+          <input id="p-category" name="category" list="categories" placeholder="Gaming" />
+          <datalist id="categories">
+            <option value="Gaming"></option>
+            <option value="Streaming"></option>
+            <option value="Shopping"></option>
+            <option value="Food"></option>
+            <option value="Travel"></option>
+          </datalist>
+        </div>
+        <div class="field">
+          <label for="p-stock">Stock</label>
+          <select id="p-stock" name="stock">
+            <option value="in">In stock</option>
+            <option value="limited">Limited stock</option>
+            <option value="out">Sold out</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="p-price">Price (USD) *</label>
+          <input id="p-price" name="price" type="number" min="0" step="0.01" required placeholder="48.50" />
+        </div>
+        <div class="field">
+          <label for="p-original">Compare-at price</label>
+          <input id="p-original" name="originalPrice" type="number" min="0" step="0.01" placeholder="50.00" />
+        </div>
+        <div class="field">
+          <label for="p-region">Region</label>
+          <input id="p-region" name="region" placeholder="Global" />
+        </div>
+        <div class="field">
+          <label for="p-delivery">Delivery</label>
+          <input id="p-delivery" name="delivery" placeholder="Instant" />
+        </div>
+        <div class="field full">
+          <label for="p-desc">Description</label>
+          <textarea id="p-desc" name="description" placeholder="Short description shown on the card and in the product popup."></textarea>
+        </div>
+        <div class="field full">
+          <label>Card colors</label>
+          <div class="colors">
+            <input id="p-g1" name="gradient1" type="color" value="#302453" aria-label="Card color 1" />
+            <input id="p-g2" name="gradient2" type="color" value="#181522" aria-label="Card color 2" />
+            <span>Used for the card art gradient.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="p-id">Item ID</label>
+          <input id="p-id" name="id" placeholder="auto-from-title" />
+          <span class="hint">Leave blank to generate from the title.</span>
+        </div>
+        <label class="check"><input id="p-featured" name="featured" type="checkbox" /> Featured item</label>
+      </div>
+
+      <div class="sheet-body" id="bannerFields" hidden>
+        <div class="field full">
+          <label for="b-label">Kicker</label>
+          <input id="b-label" name="label" placeholder="GAMING" />
+        </div>
+        <div class="field full">
+          <label for="b-title">Headline *</label>
+          <input id="b-title" name="title" placeholder="Give them room to play." />
+        </div>
+        <div class="field full">
+          <label for="b-text">Supporting text</label>
+          <textarea id="b-text" name="text" placeholder="Find digital gift cards for the games they love."></textarea>
+        </div>
+        <div class="field">
+          <label for="b-vlabel">Art small label</label>
+          <input id="b-vlabel" name="visualLabel" placeholder="PICK YOUR NEXT" />
+        </div>
+        <div class="field">
+          <label for="b-visual">Art big word</label>
+          <input id="b-visual" name="visual" placeholder="GAME" />
+        </div>
+        <div class="field">
+          <label for="b-symbol">Symbol</label>
+          <input id="b-symbol" name="symbol" placeholder="✦" maxlength="4" />
+        </div>
+        <div class="field">
+          <label for="b-order">Position</label>
+          <input id="b-order" name="order" type="number" min="1" step="1" placeholder="1" />
+          <span class="hint">Optional. Blank appends to the end.</span>
+        </div>
+      </div>
+
+      <div class="sheet-foot">
+        <button class="btn ghost" type="button" data-act="close">Cancel</button>
+        <button class="btn primary" type="submit" id="saveBtn">Save item</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal" id="loginModal" hidden>
+    <div class="backdrop" data-act="close-login"></div>
+    <form class="sheet login-sheet" id="loginForm">
+      <div class="sheet-head">
+        <h2>Sign in to Supabase</h2>
+        <button class="icon-btn" type="button" data-act="close-login" aria-label="Close">×</button>
+      </div>
+      <div class="sheet-body login-body">
+        <p class="login-note">
+          Use the admin user you created in Supabase Authentication. Edits go to the live catalog immediately.
+        </p>
+        <div class="field full">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com" />
+        </div>
+        <div class="field full">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="••••••••" />
+        </div>
+        <p class="login-error" id="loginError" hidden></p>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn ghost" type="button" data-act="close-login">Cancel</button>
+        <button class="btn primary" type="submit" id="loginBtn">Sign in</button>
+      </div>
+    </form>
+  </div>
+
+  <input type="file" id="importFile" accept="application/json,.json" hidden />
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="supabase-config.js"></script>
+  <script>
+    const KEYS = {
+      products: "chiefpi.admin.products.v1",
+      banners: "chiefpi.admin.banners.v1",
+    };
+
+    const CLOUD_CONFIG = window.CHIEF_PI_SUPABASE || {};
+    const CLOUD = Boolean(CLOUD_CONFIG.url && CLOUD_CONFIG.anonKey);
+    const CLOUD_BASE = CLOUD ? CLOUD_CONFIG.url.replace(/\/+$/, "") : "";
+    const SESSION_KEY = "chiefpi.admin.session";
+
+    const state = {
+      products: [],
+      banners: [],
+      tab: "catalog",
+      query: "",
+      editing: null,
+      importType: null,
+      mode: "local",
+      session: null,
+    };
+
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      }[c]));
+    }
+
+    function money(value) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency", currency: "USD",
+      }).format(Number(value) || 0);
+    }
+
+    const memoryStore = new Map();
+
+    function readStored(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch {
+        /* localStorage may be unavailable on file:// — use the in-memory copy. */
+      }
+      return memoryStore.has(key) ? memoryStore.get(key) : null;
+    }
+
+    function writeStored(key, value) {
+      memoryStore.set(key, value);
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {
+        /* Keep the in-memory copy so the page still works on file://. */
+      }
+      return true;
+    }
+
+    /* ---------- Cloud (Supabase) ---------- */
+    function readSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        const session = raw ? JSON.parse(raw) : null;
+        return session && session.access_token ? session : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function setSession(session) {
+      state.session = session;
+      try {
+        if (session) sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+        else sessionStorage.removeItem(SESSION_KEY);
+      } catch {
+        /* sessionStorage may be unavailable on file:// — keep it in memory. */
+      }
+    }
+
+    function cloudHeaders(useUserToken = true) {
+      const token = useUserToken && state.session?.access_token
+        ? state.session.access_token
+        : CLOUD_CONFIG.anonKey;
+      return {
+        apikey: CLOUD_CONFIG.anonKey,
+        Authorization: `Bearer ${token}`,
+        Accept: "application/json",
+      };
+    }
+
+    async function cloudRequest(path, options = {}) {
+      if (!CLOUD) throw new Error("Supabase is not configured");
+      const response = await fetch(`${CLOUD_BASE}/rest/v1/${path}`, {
+        ...options,
+        headers: { ...cloudHeaders(), ...(options.headers || {}) },
+      });
+
+      if (response.status === 401 || response.status === 403) {
+        const text = await response.text().catch(() => "");
+        if (state.session) signOut(true);
+        throw new Error(
+          response.status === 401
+            ? "Session expired. Sign in again."
+            : `Not authorized. ${text}`.trim()
+        );
+      }
+
+      if (!response.ok) {
+        const text = await response.text().catch(() => "");
+        throw new Error(`HTTP ${response.status} ${text}`.trim());
+      }
+
+      if (response.status === 204) return null;
+      const text = await response.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    function mapProductRow(row) {
+      return {
+        id: row.id,
+        title: row.title,
+        brand: row.brand || "",
+        mark: row.mark || "",
+        category: row.category || "",
+        price: Number(row.price),
+        originalPrice: row.original_price == null ? null : Number(row.original_price),
+        currency: row.currency || "USD",
+        gradient: Array.isArray(row.gradient) && row.gradient.length >= 2
+          ? row.gradient
+          : ["#302453", "#181522"],
+        description: row.description || "",
+        region: row.region || "Global",
+        delivery: row.delivery || "Instant",
+        stock: row.stock || "in",
+        featured: Boolean(row.featured),
+        createdAt: row.created_at,
+      };
+    }
+
+    function mapBannerRow(row) {
+      return {
+        id: row.id,
+        label: row.label || "",
+        title: row.title || "",
+        text: row.text || "",
+        visualLabel: row.visual_label || "",
+        visual: row.visual || "",
+        symbol: row.symbol || "✦",
+        position: row.position || 0,
+        active: row.active !== false,
+      };
+    }
+
+    function toProductRow(product) {
+      return {
+        id: product.id,
+        title: product.title,
+        brand: product.brand || "",
+        mark: product.mark || "",
+        category: product.category || "Gaming",
+        price: Number(product.price) || 0,
+        original_price: product.originalPrice == null ? null : Number(product.originalPrice),
+        currency: product.currency || "USD",
+        gradient: Array.isArray(product.gradient) ? product.gradient : ["#302453", "#181522"],
+        description: product.description || "",
+        region: product.region || "Global",
+        delivery: product.delivery || "Instant",
+        stock: product.stock || "in",
+        featured: Boolean(product.featured),
+        created_at: product.createdAt || new Date().toISOString().slice(0, 10),
+      };
+    }
+
+    function toBannerRow(banner) {
+      return {
+        label: banner.label || "",
+        title: banner.title,
+        text: banner.text || "",
+        visual_label: banner.visualLabel || "",
+        visual: banner.visual || "",
+        symbol: banner.symbol || "✦",
+        position: Number.isInteger(banner.position) ? banner.position : 0,
+        active: banner.active !== false,
+      };
+    }
+
+    async function loadCloud() {
+      if (!CLOUD || !state.session) return;
+      const [products, banners] = await Promise.all([
+        cloudRequest("products?select=*&order=created_at.desc"),
+        cloudRequest("banners?select=*&order=position.asc"),
+      ]);
+      state.products = (products || []).map(mapProductRow);
+      state.banners = (banners || []).map(mapBannerRow);
+      state.mode = "cloud";
+      render();
+      updateCloudBar();
+    }
+
+    function updateCloudBar() {
+      const status = $("#cloudStatus");
+      if (!status) return;
+      const dot = $("#cloudDot");
+      const signInBtn = $("#cloudSignIn");
+      const signOutBtn = $("#cloudSignOut");
+      const pushBtn = $("#cloudPush");
+
+      if (!CLOUD) {
+        status.textContent = "Cloud not configured — add supabase-config.js. Local mode is active.";
+        dot.classList.remove("on");
+        signInBtn.hidden = true;
+        signOutBtn.hidden = true;
+        pushBtn.hidden = true;
+        return;
+      }
+
+      const signedIn = Boolean(state.session?.access_token);
+      signInBtn.hidden = signedIn;
+      signOutBtn.hidden = !signedIn;
+      pushBtn.hidden = !signedIn;
+      dot.classList.toggle("on", signedIn && state.mode === "cloud");
+
+      if (!signedIn) {
+        status.textContent = "Local mode — sign in to edit the live Supabase catalog.";
+      } else if (state.mode === "cloud") {
+        status.textContent = `Cloud connected — ${state.session.email || "admin"}. Changes save to Supabase immediately.`;
+      } else {
+        status.textContent = `Signed in as ${state.session.email || "admin"} — loading cloud catalog…`;
+      }
+    }
+
+    function openLogin() {
+      $("#loginError").hidden = true;
+      $("#loginPassword").value = "";
+      $("#loginModal").hidden = false;
+      document.body.style.overflow = "hidden";
+      setTimeout(() => $("#loginEmail").focus(), 30);
+    }
+
+    function closeLogin() {
+      $("#loginModal").hidden = true;
+      document.body.style.overflow = "";
+    }
+
+    async function signIn(email, password) {
+      const button = $("#loginBtn");
+      const error = $("#loginError");
+      error.hidden = true;
+
+      if (!email || !password) {
+        error.textContent = "Enter your email and password.";
+        error.hidden = false;
+        return;
+      }
+
+      button.disabled = true;
+      button.textContent = "Signing in…";
+
+      try {
+        const response = await fetch(`${CLOUD_BASE}/auth/v1/token?grant_type=password`, {
+          method: "POST",
+          headers: {
+            apikey: CLOUD_CONFIG.anonKey,
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+          throw new Error(data.msg || data.error_description || data.message || `HTTP ${response.status}`);
+        }
+
+        setSession({
+          access_token: data.access_token,
+          refresh_token: data.refresh_token || null,
+          email: data.user?.email || email,
+          expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+        });
+      } catch (err) {
+        error.textContent = err.message || "Sign in failed.";
+        error.hidden = false;
+        button.disabled = false;
+        button.textContent = "Sign in";
+        return;
+      }
+
+      button.disabled = false;
+      button.textContent = "Sign in";
+      closeLogin();
+
+      try {
+        await loadCloud();
+        toast("Signed in — cloud catalog loaded");
+      } catch (err) {
+        toast(`Signed in, but could not load the catalog: ${err.message}`, true);
+        signOut(true);
+      }
+    }
+
+    function signOut(silent = false) {
+      setSession(null);
+      state.mode = "local";
+      state.products = readStored(KEYS.products) || [];
+      state.banners = readStored(KEYS.banners) || [];
+      render();
+      updateCloudBar();
+      if (!silent) toast("Signed out — local mode");
+    }
+
+    async function pushLocalCatalog() {
+      if (!state.session) return;
+      if (!confirm("Copy the local catalog into Supabase? Products with the same ID are updated.")) return;
+
+      const localProducts = readStored(KEYS.products) || [];
+      const localBanners = readStored(KEYS.banners) || [];
+
+      try {
+        for (const product of localProducts) {
+          await cloudRequest("products", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Prefer: "resolution=merge-duplicates,return=minimal",
+            },
+            body: JSON.stringify(toProductRow(product)),
+          });
+        }
+
+        const existingBanners = await cloudRequest("banners?select=id&limit=1");
+        if (!Array.isArray(existingBanners) || existingBanners.length === 0) {
+          for (let i = 0; i < localBanners.length; i += 1) {
+            await cloudRequest("banners", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Prefer: "return=minimal",
+              },
+              body: JSON.stringify({ ...toBannerRow(localBanners[i]), position: i }),
+            });
+          }
+        }
+
+        await loadCloud();
+        toast("Local catalog copied to Supabase");
+      } catch (error) {
+        toast(`Push failed: ${error.message}`, true);
+      }
+    }
+
+    function slugify(text) {
+      return String(text || "item")
+        .toLowerCase()
+        .normalize("NFKD")
+        .replace(/[^\w\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-")
+        .slice(0, 48) || "item";
+    }
+
+    function uniqueId(base, ignoreIndex = -1) {
+      let id = base;
+      let n = 2;
+      const taken = new Set(
+        state.products.filter((_, i) => i !== ignoreIndex).map((p) => p.id)
+      );
+      while (taken.has(id)) id = `${base}-${n++}`;
+      return id;
+    }
+
+    function stockTag(stock) {
+      if (stock === "out") return '<span class="tag bad">Sold out</span>';
+      if (stock === "limited") return '<span class="tag warn">Limited</span>';
+      return '<span class="tag good">In stock</span>';
+    }
+
+    function productRow(product, index) {
+      const gradient = Array.isArray(product.gradient) && product.gradient.length >= 2
+        ? product.gradient
+        : ["#302453", "#181522"];
+      const original = product.originalPrice
+        ? `<small>${money(product.originalPrice)}</small>` : "";
+      return `
+        <div class="row">
+          <div class="thumb" style="background:linear-gradient(135deg,${escapeHtml(gradient[0])},${escapeHtml(gradient[1])})">
+            ${escapeHtml(product.mark || product.brand || "CARD")}
+          </div>
+          <div class="row-main">
+            <div class="row-title">
+              <strong>${escapeHtml(product.title || "Untitled item")}</strong>
+              ${stockTag(product.stock)}
+              ${product.featured ? '<span class="tag">Featured</span>' : ""}
+            </div>
+            <div class="row-sub">
+              ${escapeHtml(product.brand || "No brand")} · ${escapeHtml(product.category || "Uncategorized")} · ${escapeHtml(product.region || "Global")} · ${escapeHtml(product.delivery || "Instant")} · ${escapeHtml(product.id || "")}
+            </div>
+          </div>
+          <div class="row-price">${money(product.price)}${original}</div>
+          <div class="row-actions">
+            <button class="icon-btn" type="button" data-act="edit-product" data-index="${index}" aria-label="Edit ${escapeHtml(product.title)}">✎</button>
+            <button class="icon-btn danger" type="button" data-act="delete-product" data-index="${index}" aria-label="Delete ${escapeHtml(product.title)}">🗑</button>
+          </div>
+        </div>`;
+    }
+
+    function bannerRow(banner, index) {
+      return `
+        <div class="banner-row">
+          <div class="banner-swatch">
+            <small>${escapeHtml(banner.label || "BANNER")}</small>
+            <strong>${escapeHtml(banner.title || "Untitled banner")}</strong>
+            <em>${escapeHtml(banner.text || "")}</em>
+          </div>
+          <div class="row-main">
+            <div class="row-title">
+              <strong>${escapeHtml(banner.title || "Untitled banner")}</strong>
+              <span class="tag">${escapeHtml(banner.visual || "ART")}</span>
+            </div>
+            <div class="row-sub">${escapeHtml(banner.visualLabel || "")} · ${escapeHtml(banner.symbol || "")}</div>
+          </div>
+          <div class="row-actions">
+            <button class="icon-btn" type="button" data-act="edit-banner" data-index="${index}" aria-label="Edit ${escapeHtml(banner.title)}">✎</button>
+            <button class="icon-btn danger" type="button" data-act="delete-banner" data-index="${index}" aria-label="Delete ${escapeHtml(banner.title)}">🗑</button>
+          </div>
+        </div>`;
+    }
+
+    function render() {
+      $("#productCount").textContent = state.products.length;
+      $("#bannerCount").textContent = state.banners.length;
+
+      const query = state.query.trim().toLowerCase();
+      const products = state.products
+        .map((product, index) => ({ product, index }))
+        .filter(({ product }) => !query || [product.title, product.brand, product.category, product.id]
+          .join(" ").toLowerCase().includes(query));
+
+      $("#catalogList").innerHTML = products.length
+        ? products.map(({ product, index }) => productRow(product, index)).join("")
+        : `<div class="empty"><strong>${state.products.length ? "No matches" : "No items yet"}</strong>${state.products.length ? "Try a different search." : "Add your first gift card to get started."}</div>`;
+
+      $("#bannerList").innerHTML = state.banners.length
+        ? state.banners.map((banner, index) => bannerRow(banner, index)).join("")
+        : `<div class="empty"><strong>No banners yet</strong>Add a banner for the homepage slider.</div>`;
+
+      $$(".tab").forEach((tab) => {
+        const active = tab.dataset.tab === state.tab;
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      $("#catalogPanel").hidden = state.tab !== "catalog";
+      $("#bannersPanel").hidden = state.tab !== "banners";
+    }
+
+    let toastTimer = null;
+    function toast(message, bad = false) {
+      const el = $("#toast");
+      el.textContent = message;
+      el.classList.toggle("bad", bad);
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    /* ---------- Editor ---------- */
+    function openEditor(kind, index = null) {
+      state.editing = { kind, index };
+      const isProduct = kind === "product";
+      const item = index === null
+        ? (isProduct ? {} : {})
+        : (isProduct ? state.products[index] : state.banners[index]);
+
+      $("#editorTitle").textContent = `${index === null ? "Add" : "Edit"} ${isProduct ? "item" : "banner"}`;
+      $("#saveBtn").textContent = index === null ? `Add ${isProduct ? "item" : "banner"}` : "Save changes";
+      $("#productFields").hidden = !isProduct;
+      $("#bannerFields").hidden = isProduct;
+
+      if (isProduct) {
+        $("#p-title").value = item.title || "";
+        $("#p-brand").value = item.brand || "";
+        $("#p-mark").value = item.mark || "";
+        $("#p-category").value = item.category || "Gaming";
+        $("#p-stock").value = item.stock || "in";
+        $("#p-price").value = item.price ?? "";
+        $("#p-original").value = item.originalPrice ?? "";
+        $("#p-region").value = item.region || "Global";
+        $("#p-delivery").value = item.delivery || "Instant";
+        $("#p-desc").value = item.description || "";
+        const gradient = Array.isArray(item.gradient) ? item.gradient : ["#302453", "#181522"];
+        $("#p-g1").value = gradient[0] || "#302453";
+        $("#p-g2").value = gradient[1] || "#181522";
+        $("#p-id").value = item.id || "";
+        $("#p-featured").checked = Boolean(item.featured);
+      } else {
+        $("#b-label").value = item.label || "";
+        $("#b-title").value = item.title || "";
+        $("#b-text").value = item.text || "";
+        $("#b-vlabel").value = item.visualLabel || "";
+        $("#b-visual").value = item.visual || "";
+        $("#b-symbol").value = item.symbol || "";
+        $("#b-order").value = index === null ? "" : index + 1;
+      }
+
+      $("#editor").hidden = false;
+      document.body.style.overflow = "hidden";
+      setTimeout(() => {
+        const first = isProduct ? $("#p-title") : $("#b-title");
+        first.focus();
+        first.select?.();
+      }, 30);
+    }
+
+    function closeEditor() {
+      $("#editor").hidden = true;
+      document.body.style.overflow = "";
+      state.editing = null;
+      $("#editorForm").reset();
+    }
+
+    async function saveProduct(event) {
+      event.preventDefault();
+      const index = state.editing?.index ?? null;
+      const title = $("#p-title").value.trim();
+      const price = Number($("#p-price").value);
+
+      if (!title) return toast("Title is required", true);
+      if (!Number.isFinite(price) || price < 0) return toast("Enter a valid price", true);
+
+      const baseId = slugify($("#p-id").value.trim() || title);
+      const id = uniqueId(baseId, index ?? -1);
+      const original = Number($("#p-original").value);
+
+      const product = {
+        id,
+        title,
+        brand: $("#p-brand").value.trim() || title,
+        mark: $("#p-mark").value.trim() || ($("#p-brand").value.trim() || title).toUpperCase().slice(0, 12),
+        category: $("#p-category").value.trim() || "Gaming",
+        price: Math.round(price * 100) / 100,
+        originalPrice: Number.isFinite(original) && original > 0 ? Math.round(original * 100) / 100 : null,
+        currency: "USD",
+        gradient: [$("#p-g1").value, $("#p-g2").value],
+        description: $("#p-desc").value.trim(),
+        region: $("#p-region").value.trim() || "Global",
+        delivery: $("#p-delivery").value.trim() || "Instant",
+        stock: $("#p-stock").value,
+        featured: $("#p-featured").checked,
+        createdAt: index !== null && state.products[index]?.createdAt
+          ? state.products[index].createdAt
+          : new Date().toISOString().slice(0, 10),
+      };
+
+      if (state.mode === "cloud") {
+        try {
+          await cloudSaveProduct(product, index);
+          closeEditor();
+          toast(index === null ? "Item added to Supabase" : "Item updated in Supabase");
+        } catch (error) {
+          toast(`Save failed: ${error.message}`, true);
+        }
+        return;
+      }
+
+      if (index === null) state.products.unshift(product);
+      else state.products[index] = product;
+
+      writeStored(KEYS.products, state.products);
+      closeEditor();
+      render();
+      toast(index === null ? "Item added" : "Item updated");
+    }
+
+    async function cloudSaveProduct(product, index) {
+      const existing = index !== null ? state.products[index] : null;
+      const row = toProductRow(product);
+
+      if (existing && existing.id) {
+        await cloudRequest(`products?id=eq.${encodeURIComponent(existing.id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify(row),
+        });
+      } else {
+        await cloudRequest("products", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Prefer: "resolution=merge-duplicates,return=minimal",
+          },
+          body: JSON.stringify(row),
+        });
+      }
+      await loadCloud();
+    }
+
+    async function saveBanner(event) {
+      event.preventDefault();
+      const index = state.editing?.index ?? null;
+      const title = $("#b-title").value.trim();
+      if (!title) return toast("Headline is required", true);
+
+      const current = index !== null ? state.banners[index] : null;
+      const requested = Number($("#b-order").value);
+      const position = index === null
+        ? (Number.isInteger(requested) && requested >= 1
+          ? Math.min(requested - 1, state.banners.length)
+          : state.banners.length)
+        : (current?.position ?? index);
+
+      const banner = {
+        label: $("#b-label").value.trim() || "CHIEF PI",
+        title,
+        text: $("#b-text").value.trim(),
+        visualLabel: $("#b-vlabel").value.trim() || "CHIEF PI",
+        visual: $("#b-visual").value.trim() || "GOOD PICKS",
+        symbol: $("#b-symbol").value.trim() || "✦",
+        position,
+        active: true,
+      };
+
+      if (state.mode === "cloud") {
+        try {
+          await cloudSaveBanner(banner, index);
+          closeEditor();
+          toast(index === null ? "Banner added to Supabase" : "Banner updated in Supabase");
+        } catch (error) {
+          toast(`Save failed: ${error.message}`, true);
+        }
+        return;
+      }
+
+      if (index === null) {
+        state.banners.splice(position, 0, banner);
+      } else {
+        state.banners[index] = banner;
+      }
+
+      writeStored(KEYS.banners, state.banners);
+      closeEditor();
+      render();
+      toast(index === null ? "Banner added" : "Banner updated");
+    }
+
+    async function cloudSaveBanner(banner, index) {
+      const existing = index !== null ? state.banners[index] : null;
+      const row = toBannerRow(banner);
+
+      if (existing && existing.id) {
+        await cloudRequest(`banners?id=eq.${encodeURIComponent(existing.id)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify(row),
+        });
+      } else {
+        await cloudRequest("banners", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Prefer: "return=minimal" },
+          body: JSON.stringify(row),
+        });
+      }
+      await loadCloud();
+    }
+
+    async function deleteProduct(index) {
+      const item = state.products[index];
+      if (!item) return;
+      if (!confirm(`Delete “${item.title || "this item"}”?`)) return;
+
+      if (state.mode === "cloud") {
+        try {
+          await cloudRequest(`products?id=eq.${encodeURIComponent(item.id)}`, { method: "DELETE" });
+          await loadCloud();
+          toast("Item deleted from Supabase");
+        } catch (error) {
+          toast(`Delete failed: ${error.message}`, true);
+        }
+        return;
+      }
+
+      state.products.splice(index, 1);
+      writeStored(KEYS.products, state.products);
+      render();
+      toast("Item deleted");
+    }
+
+    async function deleteBanner(index) {
+      const item = state.banners[index];
+      if (!item) return;
+      if (!confirm(`Delete “${item.title || "this banner"}”?`)) return;
+
+      if (state.mode === "cloud") {
+        try {
+          await cloudRequest(`banners?id=eq.${encodeURIComponent(item.id)}`, { method: "DELETE" });
+          await loadCloud();
+          toast("Banner deleted from Supabase");
+        } catch (error) {
+          toast(`Delete failed: ${error.message}`, true);
+        }
+        return;
+      }
+
+      state.banners.splice(index, 1);
+      writeStored(KEYS.banners, state.banners);
+      render();
+      toast("Banner deleted");
+    }
+
+    /* ---------- Data ---------- */
+    async function fetchJson(file, fallback) {
+      try {
+        const response = await fetch(file, { cache: "no-store" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const data = await response.json();
+        return Array.isArray(data) ? data : fallback;
+      } catch (error) {
+        console.warn(`Could not load ${file}`, error);
+        return fallback;
+      }
+    }
+
+    async function boot() {
+      const storedProducts = readStored(KEYS.products);
+      const storedBanners = readStored(KEYS.banners);
+
+      state.products = Array.isArray(storedProducts)
+        ? storedProducts
+        : await fetchJson("products.json", []);
+
+      state.banners = Array.isArray(storedBanners)
+        ? storedBanners
+        : await fetchJson("banners.json", []);
+
+      if (!Array.isArray(storedProducts)) writeStored(KEYS.products, state.products);
+      if (!Array.isArray(storedBanners)) writeStored(KEYS.banners, state.banners);
+
+      render();
+
+      state.session = readSession();
+      updateCloudBar();
+
+      if (CLOUD && state.session) {
+        try {
+          await loadCloud();
+        } catch (error) {
+          toast(`Could not load the cloud catalog: ${error.message}`, true);
+        }
+      }
+    }
+
+    function download(filename, data) {
+      const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportData(type) {
+      if (type === "products") {
+        download("products.json", state.products);
+        toast("products.json exported");
+      } else {
+        download("banners.json", state.banners);
+        toast("banners.json exported");
+      }
+    }
+
+    async function reloadPublished(type) {
+      if (state.mode === "cloud") {
+        if (!confirm("Reload from Supabase? Unsaved editor changes will be lost.")) return;
+        try {
+          await loadCloud();
+          toast("Reloaded from Supabase");
+        } catch (error) {
+          toast(`Reload failed: ${error.message}`, true);
+        }
+        return;
+      }
+
+      if (!confirm("Replace the local copy with the published file from the repo?")) return;
+      if (type === "products") {
+        const data = await fetchJson("products.json", []);
+        state.products = data;
+        writeStored(KEYS.products, data);
+      } else {
+        const data = await fetchJson("banners.json", []);
+        state.banners = data;
+        writeStored(KEYS.banners, data);
+      }
+      render();
+      toast("Reloaded from published file");
+    }
+
+    function importFile(type, file) {
+      if (state.mode === "cloud") {
+        toast("Import is local-only. Sign out, import, then sign in and push.", true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          if (!Array.isArray(data) || data.some((item) => typeof item !== "object" || item === null)) {
+            throw new Error("Expected a JSON array of objects");
+          }
+          if (type === "products") {
+            if (!data.every((item) => "title" in item)) throw new Error("Product entries need a title");
+            state.products = data;
+            writeStored(KEYS.products, data);
+          } else {
+            if (!data.every((item) => "title" in item)) throw new Error("Banner entries need a headline");
+            state.banners = data;
+            writeStored(KEYS.banners, data);
+          }
+          render();
+          toast(`Imported ${data.length} ${type}`);
+        } catch (error) {
+          toast(`Import failed: ${error.message}`, true);
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    /* ---------- Events ---------- */
+    document.addEventListener("click", async (event) => {
+      const tab = event.target.closest("[data-tab]");
+      if (tab) {
+        state.tab = tab.dataset.tab;
+        render();
+        return;
+      }
+
+      const action = event.target.closest("[data-act]");
+      if (!action) return;
+      const act = action.dataset.act;
+      const index = Number(action.dataset.index);
+
+      switch (act) {
+        case "add-product": openEditor("product"); break;
+        case "add-banner": openEditor("banner"); break;
+        case "edit-product": openEditor("product", index); break;
+        case "edit-banner": openEditor("banner", index); break;
+        case "delete-product": await deleteProduct(index); break;
+        case "delete-banner": await deleteBanner(index); break;
+        case "export": exportData(action.dataset.type); break;
+        case "import":
+          state.importType = action.dataset.type;
+          $("#importFile").click();
+          break;
+        case "reload": await reloadPublished(action.dataset.type); break;
+        case "close": closeEditor(); break;
+        case "cloud-signin": openLogin(); break;
+        case "cloud-signout": signOut(); break;
+        case "cloud-push": await pushLocalCatalog(); break;
+        case "close-login": closeLogin(); break;
+      }
+    });
+
+    $("#catalogSearch").addEventListener("input", (event) => {
+      state.query = event.target.value;
+      render();
+    });
+
+    $("#loginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      signIn($("#loginEmail").value.trim(), $("#loginPassword").value);
+    });
+
+    $("#editorForm").addEventListener("submit", (event) => {
+      if (state.editing?.kind === "product") saveProduct(event);
+      else saveBanner(event);
+    });
+
+    $("#importFile").addEventListener("change", (event) => {
+      const file = event.target.files?.[0];
+      if (file && state.importType) importFile(state.importType, file);
+      event.target.value = "";
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      if (!$("#loginModal").hidden) closeLogin();
+      else if (!$("#editor").hidden) closeEditor();
+    });
+
+    document.addEventListener("DOMContentLoaded", boot);
+  </script>
+</body>
+</html>
